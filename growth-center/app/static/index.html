@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth Center · CampusFest attendee growth</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#e2e6ee;--acc:#1f5eff;--good:#0f8a4f;--bad:#c8372d;--warn:#b7791f;--demo:#8a3ffc}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}header small{opacity:.75}
+nav{display:flex;gap:4px;margin-left:auto}nav button{background:transparent;border:1px solid #3b4b78;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}nav button.on{background:#fff;color:#14213d}
+main{padding:14px 18px;max-width:1280px;margin:auto}
+.bar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+input,select,textarea,button{font:inherit}input,select,textarea{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+button.p{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}button.s{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}button.d{background:#fff;color:var(--bad);border:1px solid #f0c6c2;border-radius:6px;padding:4px 8px;cursor:pointer}
+.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi .v{font-size:26px;font-weight:700}.kpi .l{color:var(--mute);font-size:12px}.kpi .n{font-size:11.5px;color:var(--mute);margin-top:4px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}.t-actual{background:#e3f6ec;color:var(--good)}.t-fc{background:#fff2d9;color:var(--warn)}.t-demo{background:#efe3ff;color:var(--demo)}.t-scale{background:#e3f6ec;color:var(--good)}.t-change{background:#fde6e4;color:var(--bad)}.t-hold{background:#eef1f6;color:var(--mute)}.t-too_early{background:#f1f1f1;color:#888}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child,td.l,th.l{text-align:left}th{color:var(--mute);font-weight:600;font-size:12px}
+.banner{background:#efe3ff;border:1px solid #d6bcff;color:#4b1a99;border-radius:8px;padding:8px 12px;margin-bottom:10px;display:none}
+.funnel .row{display:flex;align-items:center;gap:8px;margin:5px 0}.funnel .lab{width:190px;font-size:12.5px}.funnel .bar2{height:20px;background:var(--acc);border-radius:4px;min-width:2px}.funnel .num{font-size:12px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute)}a.lnk{color:var(--acc);cursor:pointer;text-decoration:underline}
+#chatlog{height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fbfcfe}
+.msg{margin:8px 0;max-width:92%}.msg.u{margin-left:auto;background:var(--acc);color:#fff;padding:7px 10px;border-radius:10px;width:fit-content}.msg.a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.msg h5{margin:8px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.msg ul{margin:2px 0 2px 16px;padding:0}
+.chips button{margin:2px 4px 2px 0}
+dialog{border:1px solid var(--line);border-radius:10px;max-width:760px;width:92%}pre{white-space:pre-wrap;font-size:12px;background:#f3f5f9;padding:8px;border-radius:6px;max-height:300px;overflow:auto}
+.err{color:var(--bad)}
+</style></head><body>
+<header><h1>Growth Center</h1><small id="ev">CampusFest 2025 (fictional) · Challenge A: attendee growth</small>
+<nav id="nav"><button data-t="overview" class="on">Overview &amp; diagnosis</button><button data-t="manage">Management</button><button data-t="analyst">AI analyst</button><button data-t="plan">Plan &amp; scenarios</button><button data-t="demo">Demo workflow</button></nav></header>
+<main>
+<div class="banner" id="demobanner"></div>
+<div class="bar" id="filters">
+  <label>As-of date (end of day IST)<input type="date" id="asof" value="2025-04-20" min="2025-01-15" max="2025-04-20"></label>
+  <label>Campaign<select id="camp"><option value="">All campaigns</option></select></label>
+  <label>Data view<select id="view"><option value="0">Current (baseline + demo edits)</option><option value="1">Historical baseline only</option></select></label>
+  <span class="note" id="fresh"></span>
+</div>
+
+<section id="overview">
+  <div class="grid g4" id="kpis"></div>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card"><b>Funnel</b> <span class="note">(distinct identified people; denominators shown)</span><div class="funnel" id="funnel"></div><div class="note" id="funnelnote"></div></div>
+    <div class="card"><b>Eligible registrants &amp; visitors over time</b> <span class="note">selected campaign filter, weekly snapshots</span><div id="chart"></div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><b>Campaign comparison &amp; decision rule</b> <span class="note">decision = scale / hold / change using cost per ELIGIBLE registrant vs portfolio median (same rule as slide 3). Click a name to filter.</span>
+    <div style="overflow:auto"><table id="ctable"></table></div><div class="note" id="ctnote"></div></div>
+  <div class="card" style="margin-top:10px"><b>Platform-reported activity</b> <span class="note">anonymous counts — NOT people, never mixed into the funnel above</span><div id="plat" class="note"></div></div>
+</section>
+
+<section id="manage" hidden>
+  <div class="grid g2">
+    <div class="card"><b>Campaigns</b> <span class="note">create or edit; edits are demo records (baseline CSVs are never changed)</span>
+      <div style="overflow:auto"><table id="mcamps"></table></div>
+      <hr><b>New / edit campaign</b>
+      <div class="bar" style="border:0;padding:0;margin:6px 0"><label>ID (blank = new)<input id="cf_id" size="5" placeholder="D01"></label><label>Name<input id="cf_name"></label><label>Channel<input id="cf_ch" size="12"></label><label>Owner<select id="cf_owner"></select></label><label>Status<select id="cf_st"><option>active</option><option>paused</option><option>planned</option><option>stopped</option></select></label><button class="p" id="cf_save">Save campaign</button></div><div id="cf_msg" class="note"></div></div>
+    <div class="card"><b>Spend, targets &amp; assumptions</b> <span class="note">changes recompute every KPI immediately</span>
+      <h4 style="margin:8px 0 4px">Add a spend entry (INR; negative = vendor credit)</h4>
+      <div class="bar" style="border:0;padding:0"><label>Campaign<select id="sp_c"></select></label><label>Date<input type="date" id="sp_d" value="2025-04-05"></label><label>Amount INR<input type="number" id="sp_a" value="10000"></label><label>Note<input id="sp_n" placeholder="e.g. extra boost"></label><button class="p" id="sp_save">Add spend</button></div>
+      <div id="sp_list" class="note"></div>
+      <h4 style="margin:12px 0 4px">Scenario target / budget override</h4>
+      <div class="bar" style="border:0;padding:0"><label>Visitors goal<input type="number" id="t_v" size="6"></label><label>Registration goal<input type="number" id="t_r"></label><label>Identified goal<input type="number" id="t_i"></label><label>Budget INR<input type="number" id="t_b"></label><button class="p" id="t_save">Apply</button><button class="s" id="t_clear">Clear override</button></div>
+      <h4 style="margin:12px 0 4px">Forecast assumptions (pre-event projection only)</h4>
+      <div class="bar" style="border:0;padding:0"><label>Show-up (0–1)<input type="number" step="0.01" id="a_s" placeholder="0.70"></label><label>Expected walk-ins<input type="number" id="a_w" placeholder="0"></label><button class="p" id="a_save">Apply</button><button class="s" id="a_clear">Reset</button></div>
+      <div id="m_msg" class="note"></div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><b>Tasks</b> <span class="note">changing a task never changes attendance numbers</span>
+    <div class="bar" style="border:0;padding:6px 0"><label>Title<input id="tk_t" size="38"></label><label>Campaign<select id="tk_c"></select></label><label>Owner<select id="tk_o"></select></label><label>Deadline<input type="date" id="tk_d"></label><button class="p" id="tk_add">Add task</button></div>
+    <div style="overflow:auto"><table id="ttable"></table></div></div>
+</section>
+
+<section id="analyst" hidden>
+  <div class="card"><div class="note" id="aistatus"></div>
+    <div id="chatlog"></div>
+    <div class="chips" id="chips"></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><input id="q" style="flex:1" placeholder="Ask about performance, compare options, test a budget cut, or request a task…"><button class="p" id="send">Ask</button></div>
+    <div class="note">Context sent with each question: as-of <span id="ctxd"></span>, campaign <span id="ctxc"></span>. Follow-ups ("what about paid social?") use the previous question's state.</div></div>
+</section>
+
+<section id="plan" hidden><div id="plantxt"></div></section>
+<section id="demo" hidden><div class="card" id="demotxt"></div></section>
+</main>
+<dialog id="dlg"><div id="dlgbody"></div><div style="text-align:right;margin-top:8px"><button class="s" onclick="dlg.close()">Close</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const inr=n=>n==null?'n/a':'₹'+Math.round(n).toLocaleString('en-IN'), num=n=>n==null?'n/a':Math.round(n).toLocaleString('en-IN'), pct=n=>n==null?'n/a':(n*100).toFixed(1)+'%';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,opt){const r=await fetch(p,opt);const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
+const post=(p,b,m='POST')=>api(p,{method:m,headers:{'content-type':'application/json'},body:JSON.stringify(b||{})});
+let META=null, STATE={}, LAST=null;
+const asof=()=>$('#asof').value||'2025-04-20', camp=()=>$('#camp').value, base=()=>$('#view').value==='1'?'&baseline=1':'';
+$$('#nav button').forEach(b=>b.onclick=()=>{$$('#nav button').forEach(x=>x.classList.toggle('on',x===b));['overview','manage','analyst','plan','demo'].forEach(t=>$('#'+t).hidden=t!==b.dataset.t);if(b.dataset.t==='plan')loadPlan();if(b.dataset.t==='manage')loadManage();if(b.dataset.t==='demo')renderDemo()});
+['asof','camp','view'].forEach(i=>$('#'+i).onchange=()=>{refresh();$('#ctxd').textContent=asof();$('#ctxc').textContent=camp()||'all'});
+async function init(){META=await api('/api/meta');fillSelects();$('#aistatus').textContent='AI path: '+META.ai.brain+' — '+META.ai.note;$('#ctxd').textContent=asof();$('#ctxc').textContent='all';
+ $('#chips').innerHTML=['How are we doing vs target as of 5 April?','Which campaign is the bottleneck as of 5 April?','What about paid social?','Create a task for that','If the budget is cut by 20%, what happens to attendance?','Why did paid social cause fewer attendees?','Trace the visitors number after the festival'].map(t=>`<button class="s" data-q="${esc(t)}">${esc(t)}</button>`).join('');
+ $$('#chips button').forEach(b=>b.onclick=()=>ask(b.dataset.q));refresh();loadChat()}
+function fillSelects(){const opts=META.campaigns.map(c=>`<option value="${c.campaign_id}">${esc(c.campaign_name)} (${c.campaign_id})</option>`).join('');
+ const cur=camp();$('#camp').innerHTML='<option value="">All campaigns</option><option value="none">No campaign (walk-ins)</option>'+opts;$('#camp').value=cur;
+ $('#sp_c').innerHTML=opts;$('#tk_c').innerHTML='<option value="">—</option>'+opts;
+ const ow=META.owners.map(o=>`<option>${esc(o)}</option>`).join('');$('#cf_owner').innerHTML=ow;$('#tk_o').innerHTML=ow}
+async function refresh(){const a=asof(),c=camp();let m;try{m=await api(`/api/metrics?as_of=${a}&campaign=${c}${base()}`)}catch(e){$('#kpis').innerHTML='<div class="err">'+esc(e.message)+'</div>';return}
+ LAST=m;const f=m.funnel,t=m.target,sp=m.spend,pj=m.projection,cv=m.conversions;
+ $('#fresh').textContent=`Cutoff ${m.cutoff_ist.replace('T',' ')} IST · history covers ${m.data_freshness.history_covers.join(' → ')} · phase: ${m.phase.replace(/_/g,' ')}`;
+ const ov=m.data_freshness.demo_overlay_active;$('#demobanner').style.display=ov?'block':'none';$('#demobanner').textContent=ov?'DEMO EDITS ACTIVE — numbers include simulated spend/target/assumption changes. Switch "Data view" to see the untouched historical baseline.':'';
+ const k=(l,v,n,tag)=>`<div class="card kpi"><div class="l">${l} ${tag||''}</div><div class="v">${v}</div><div class="n">${n}</div></div>`;
+ const isAct=m.phase==='post_event', vt=t?t.unique_external_visitors_goal:null;
+ const vNote=m.phase==='pre_event'?'Event not held yet at this date: no verified visitors exist.':`distinct external persons with admitted+verified check-in; ${num(f.identifiable_walkins)} walk-ins incl.`;
+ $('#kpis').innerHTML=
+  k('Verified external visitors',num(f.unique_external_visitors),vNote+(vt&&!c?(m.phase==='pre_event'?` Goal ${num(vt)}.`:` Goal ${num(vt)} → ${pct(f.unique_external_visitors/vt)}`):''),'<span class="tag t-actual">actual</span>')+
+  k('Projected final visitors',num(pj.value),pj.note,`<span class="tag ${pj.kind==='actual'?'t-actual':'t-fc'}">${pj.kind==='actual'?'actual':'forecast'}</span>`)+
+  k('Registered people / eligible',num(f.registered_people)+' / '+num(f.eligible_registrants),`${num(f.registration_records)} registration records · eligible = latest status confirmed. Goal ${t?num(t.registration_goal):'n/a'} (registered people)`)+
+  k('Net spend vs budget',inr(sp.total_inr),(sp.budget_inr&&!c?`${pct(sp.budget_used)} of ${inr(sp.budget_inr)} approved`:(c?'Budget is festival-wide, not per campaign':'no budget in effect'))+(sp.demo_adjustments_inr?` · includes ${inr(sp.demo_adjustments_inr)} demo adjustments`:'')+` · <a class="lnk" onclick="trace('spend')">trace</a>`)+
+  k('Cost per attendee',m.cost_per_attendee==null?'n/a':inr(m.cost_per_attendee),m.cost_per_attendee==null?'zero verified visitors in this selection (no denominator)':`${inr(sp.total_inr)} ÷ ${num(f.unique_external_visitors)} verified visitors · <a class="lnk" onclick="trace('unique_external_visitors')">trace</a>`)+
+  k('Registered show-up',cv.registered_show_up.value==null?'n/a':pct(cv.registered_show_up.value),(cv.registered_show_up.value==null&&m.phase==='pre_event'?'Event not held yet: show-up cannot be measured. ':'')+`${num(cv.registered_show_up.num)} ÷ ${num(cv.registered_show_up.den)} eligible registrants who attended · walk-ins excluded · <a class="lnk" onclick="trace('registered_show_up')">trace</a>`)+
+  k('Target plan in effect',t?esc(t.version):'none',t?`effective ${t.effective_at.slice(0,10)}${t.is_demo?' · DEMO OVERRIDE':''} · identified goal ${num(t.identified_external_people_goal)}`:'no plan effective at this date');
+ const st=[['Identified people',f.identified_people,f.identified_people],['Registered people',f.registered_people,f.identified_people],['Eligible (confirmed)',f.eligible_registrants,f.identified_people],['Registered who attended',f.registered_showups,f.identified_people],['+ walk-ins (no registration)',f.identifiable_walkins,f.identified_people],['= Verified external visitors',f.unique_external_visitors,f.identified_people]];
+ const mx=Math.max(1,...st.map(s=>s[1]));$('#funnel').innerHTML=st.map(s=>`<div class="row"><div class="lab">${s[0]}</div><div class="bar2" style="width:${Math.max(2,s[1]/mx*260)}px"></div><div class="num">${num(s[1])} ${s[2]?`(${pct(s[1]/s[2])} of identified)`:'(0 denominator)'}</div></div>`).join('');
+ $('#funnelnote').innerHTML=`Identified→registered ${pct(cv.identified_to_registered.value)} (${num(cv.identified_to_registered.num)}/${num(cv.identified_to_registered.den)}) · registered→eligible ${pct(cv.registered_to_eligible.value)} (${num(cv.registered_to_eligible.num)}/${num(cv.registered_to_eligible.den)}). Statuses: ${esc(JSON.stringify(f.status_counts))}.`;
+ const p=m.platform_reported;$('#plat').innerHTML=`Impressions ${num(p.impressions)} · clicks ${num(p.clicks)} · reported reach (sum of daily, overlap unknown) ${num(p.reported_reach)} · landing sessions ${num(p.landing_page_sessions)} · anonymous registration starts ${num(p.registration_starts)}.`;
+ drawChart();loadTable()}
+async function loadTable(){const a=asof();const [m,s]=await Promise.all([api(`/api/metrics?as_of=${a}&campaign=${base()}`.replace('campaign=&','campaign=&')),api(`/api/signals?as_of=${a}${base()}`)]);
+ const sig={};s.campaigns.forEach(c=>sig[c.campaign_id]=c);const post=m.phase==='post_event';
+ $('#ctable').innerHTML='<tr><th class="l">Campaign</th><th>Owner</th><th>Identified</th><th>Registered</th><th>Eligible</th><th>Visitors</th><th>Spend</th><th>Cost/attendee</th><th>Cost/eligible</th><th>Id→reg</th><th>Show-up</th><th>Decision</th></tr>'+m.campaigns.map(c=>{const g=sig[c.campaign_id]||{};return `<tr><td class="l"><a class="lnk" onclick="$('#camp').value='${c.campaign_id}';refresh()">${esc(c.campaign_name)}</a> ${c.is_demo_record?'<span class="tag t-demo">demo</span>':''}</td><td class="l">${esc(c.owner_name)}</td><td>${num(c.identified)}</td><td>${num(c.registered)}</td><td>${num(c.eligible)}</td><td>${num(c.visitors)}</td><td>${inr(c.spend_inr)}</td><td>${c.cost_per_attendee==null?'n/a':inr(c.cost_per_attendee)}</td><td>${g.cost_per_eligible==null?'n/a':inr(g.cost_per_eligible)}</td><td>${pct(c.id_to_reg)}</td><td>${c.show_up==null?'n/a':pct(c.show_up)}</td><td title="${esc(g.why||'')}">${g.decision?`<span class="tag t-${g.decision}">${g.decision.replace('_',' ')}</span>`:''}</td></tr>`}).join('');
+ $('#ctnote').textContent=`Median cost per eligible registrant ${inr(s.median_cost_per_eligible)}; rule: scale ≤ ${s.rules.scale_cost_ratio}× median and id→reg ≥ median; change ≥ ${s.rules.stop_cost_ratio}× median; <${s.rules.min_eligible} eligible = too early. Cost/attendee shows n/a before the event. Attribution = registration source campaign; shows a source relationship, not incremental impact. Hover a badge for the reason.`}
+async function drawChart(){const s=await api(`/api/series?campaign=${camp()}${base()}`);const W=520,H=190,pad=34;const mx=Math.max(1,...s.map(x=>Math.max(x.eligible,x.visitors,x.target_visitors||0)));const sx=i=>pad+i*(W-pad-8)/(s.length-1),sy=v=>H-22-(v/mx)*(H-34);
+ const line=(k,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+s.map((x,i)=>sx(i)+','+sy(x[k])).join(' ')+'"/>';
+ const cut=s.findIndex(x=>x.date>=asof());const cx=cut<0?sx(s.length-1):sx(cut);
+ $('#chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="${pad}" y1="${H-22}" x2="${W-8}" y2="${H-22}" stroke="#ccd"/>${line('eligible','#1f5eff')}${line('visitors','#0f8a4f')}${s[0].target_visitors!=null?line('target_visitors','#c8372d').replace('stroke-width="2"','stroke-width="1" stroke-dasharray="4 3"'):''}<line x1="${cx}" x2="${cx}" y1="8" y2="${H-22}" stroke="#8a3ffc" stroke-dasharray="3 3"/><text x="${cx+3}" y="14" font-size="10" fill="#8a3ffc">as-of</text><text x="${pad}" y="${H-6}" font-size="10" fill="#667">${s[0].date}</text><text x="${W-60}" y="${H-6}" font-size="10" fill="#667">${s[s.length-1].date}</text><text x="2" y="14" font-size="10" fill="#667">${num(mx)}</text></svg><div class="note"><span style="color:#1f5eff">━</span> eligible registrants &nbsp;<span style="color:#0f8a4f">━</span> verified visitors (0 until event) &nbsp;<span style="color:#c8372d">┅</span> visitor goal in effect</div>`}
+async function trace(kpi){const t=await api(`/api/trace?kpi=${kpi}&as_of=${asof()}&campaign=${camp()}`);$('#dlgbody').innerHTML=`<h3>${esc(t.kpi)} = ${esc(typeof t.value==='number'&&t.value%1?t.value.toFixed(4):t.value)}</h3><p><b>Definition.</b> ${esc(t.definition||t.error)}</p><p class="note">Source tables: ${esc((t.source_tables||[]).join(', '))} · as-of ${t.as_of} · filter ${esc(t.campaign||'all')} (trace always uses the historical baseline)</p><b>Counts / exclusions</b><pre>${esc(JSON.stringify(t.exclusions,null,1))}</pre><b>Sample underlying IDs</b><pre>${esc(JSON.stringify(t.sample_ids,null,1))}</pre>`;dlg.showModal()}
+// -------- management
+async function loadManage(){META=await api('/api/meta');fillSelects();const m=await api(`/api/metrics?as_of=${asof()}${base()}`);
+ $('#mcamps').innerHTML='<tr><th class="l">ID</th><th class="l">Name</th><th class="l">Channel</th><th class="l">Owner</th><th>Status</th><th></th></tr>'+META.campaigns.map(c=>{const r=m.campaigns.find(x=>x.campaign_id===c.campaign_id)||{};return `<tr><td class="l">${c.campaign_id}</td><td class="l">${esc(c.campaign_name)} ${c.is_demo_edit?'<span class="tag t-demo">demo</span>':''}</td><td class="l">${esc(c.channel)}</td><td class="l">${esc(c.owner_name)}</td><td>${esc(r.status||'')}</td><td><button class="s" onclick="editC('${c.campaign_id}')">edit</button></td></tr>`}).join('');
+ const sp=await api('/api/spend');$('#sp_list').innerHTML=sp.length?'Demo spend entries: '+sp.map(e=>`${e.campaign_id} ${e.date} ${inr(e.amount_inr)} ${esc(e.note||'')} <a class="lnk" onclick="delSp(${e.id})">remove</a>`).join(' · '):'No demo spend entries.';
+ const ts=await api('/api/tasks');$('#ttable').innerHTML='<tr><th class="l">ID</th><th class="l">Title</th><th class="l">Campaign</th><th class="l">Owner</th><th>Deadline</th><th>Status</th><th class="l">Source</th><th></th></tr>'+(ts.length?ts.map(t=>`<tr><td class="l">${t.id}</td><td class="l" style="white-space:normal;max-width:380px">${esc(t.title)}</td><td class="l">${esc(t.campaign_id||'')}</td><td class="l">${esc(t.owner)}</td><td>${esc(t.deadline)}</td><td><select onchange="setSt('${t.id}',this.value)">${['todo','in_progress','done','blocked'].map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select></td><td class="l">${esc(t.source)}</td><td><button class="d" onclick="delT('${t.id}')">delete</button></td></tr>`).join(''):'<tr><td class="l" colspan=8>No tasks yet.</td></tr>')}
+window.editC=id=>{const c=META.campaigns.find(x=>x.campaign_id===id);$('#cf_id').value=id;$('#cf_name').value=c.campaign_name;$('#cf_ch').value=c.channel;$('#cf_owner').value=c.owner_name}
+window.delSp=async id=>{await post('/api/spend/'+id,{},'DELETE');loadManage();refresh()};window.setSt=async(id,s)=>{await post('/api/tasks/'+id,{status:s},'PATCH')};window.delT=async id=>{await post('/api/tasks/'+id,{},'DELETE');loadManage()};
+const say=(id,t,bad)=>{$(id).textContent=t;$(id).className='note'+(bad?' err':'')};
+$('#cf_save').onclick=async()=>{try{const r=await post('/api/campaigns',{campaign_id:$('#cf_id').value.trim(),campaign_name:$('#cf_name').value,channel:$('#cf_ch').value,owner_name:$('#cf_owner').value,status:$('#cf_st').value});say('#cf_msg','Saved '+r.campaign_id);META=await api('/api/meta');fillSelects();loadManage();refresh()}catch(e){say('#cf_msg',e.message,1)}};
+$('#sp_save').onclick=async()=>{try{await post('/api/spend',{campaign_id:$('#sp_c').value,date:$('#sp_d').value,amount_inr:$('#sp_a').value,note:$('#sp_n').value});say('#m_msg','Spend saved (demo entry). KPIs recomputed.');loadManage();refresh()}catch(e){say('#m_msg',e.message,1)}};
+$('#t_save').onclick=async()=>{try{await post('/api/targets',{unique_external_visitors_goal:$('#t_v').value,registration_goal:$('#t_r').value,identified_external_people_goal:$('#t_i').value,marketing_budget_inr:$('#t_b').value});say('#m_msg','Target override saved.');refresh()}catch(e){say('#m_msg',e.message,1)}};
+$('#t_clear').onclick=async()=>{await post('/api/targets',{},'DELETE');say('#m_msg','Override cleared.');refresh()};
+$('#a_save').onclick=async()=>{try{await post('/api/assumptions',{show_up:$('#a_s').value,walkin:$('#a_w').value});say('#m_msg','Assumptions saved.');refresh()}catch(e){say('#m_msg',e.message,1)}};
+$('#a_clear').onclick=async()=>{await post('/api/assumptions',{},'DELETE');say('#m_msg','Assumptions reset.');refresh()};
+$('#tk_add').onclick=async()=>{try{await post('/api/tasks',{title:$('#tk_t').value,campaign_id:$('#tk_c').value,owner:$('#tk_o').value,deadline:$('#tk_d').value});$('#tk_t').value='';loadManage()}catch(e){say('#m_msg',e.message,1)}};
+// -------- analyst
+function renderAns(a){let h='';const ul=(t,x)=>x&&x.length?`<h5>${t}</h5><ul>${x.map(i=>`<li>${esc(typeof i==='string'?i:(i.topic?i.topic+': '+i.reason:JSON.stringify(i)))}</li>`).join('')}</ul>`:'';
+ h+=`<div>${esc(a.text)}</div>`;if(a.connection_error)h+=`<div class="err note">${esc(a.connection_error)}</div>`;
+ h+=ul('Observed (from data)',a.observed.slice(a.observed.indexOf(a.text)===0?1:0));h+=ul('Hypotheses (not proven)',a.hypotheses);h+=ul('Proposed experiments',a.experiments);h+=ul('Cannot be answered from this data',a.cannot_answer);h+=ul('Evidence · date · filters · denominators',a.evidence);
+ if(a.proposal)h+=`<div style="margin-top:8px" id="prop-${a.proposal.proposal_token}"><b>Task proposal</b> (not saved): ${esc(a.proposal.title)} — owner ${esc(a.proposal.owner)}, due ${esc(a.proposal.deadline)} <br><button class="p" onclick="decide('${a.proposal.proposal_token}','confirm',this)">Confirm &amp; save</button> <button class="s" onclick="decide('${a.proposal.proposal_token}','cancel',this)">Cancel</button></div>`;
+ h+=`<div class="note" style="margin-top:6px">brain: ${esc(a.brain)} · tools: ${esc((a.tools_used||[]).join(', ')||'none')}</div>`;return h}
+const log=(c,h)=>{const d=document.createElement('div');d.className='msg '+c;d.innerHTML=h;$('#chatlog').appendChild(d);$('#chatlog').scrollTop=1e9;return d};
+async function ask(q){q=q||$('#q').value.trim();if(!q)return;$('#q').value='';log('u',esc(q));const st={...STATE,as_of:STATE.as_of||asof()};if(!STATE.as_of)st.as_of=asof();
+ try{const a=await post('/api/chat',{question:q,state:st});STATE=a.state||STATE;if(a.state&&!/\b(as of|20\d\d-|april|march|february|january)\b/i.test(q)){} log('a',renderAns(a))}catch(e){log('a','<span class="err">'+esc(e.message)+'</span>')}}
+window.decide=async(tok,act,btn)=>{const box=btn.parentElement;btn.disabled=true;box.querySelectorAll('button').forEach(b=>b.disabled=true);try{const r=await post('/api/proposal/'+act,{token:tok});if(r.ok){box.innerHTML+=act==='confirm'?`<div>${r.created?'Saved as task '+r.task_id+'.':'Already saved as '+r.task_id+' — no duplicate created.'}</div>`:'<div>Cancelled. No task created.</div>';if(STATE.pending_proposal===tok)STATE.pending_proposal=null}else box.innerHTML+=`<div class="err">${esc(r.error)}</div>`}catch(e){box.innerHTML+=`<div class="err">${esc(e.message)}</div>`}};
+$('#send').onclick=()=>ask();$('#q').onkeydown=e=>{if(e.key==='Enter')ask()};
+async function loadChat(){const h=await api('/api/chat/history');h.forEach(m=>log(m.role==='user'?'u':'a',esc(m.content)))}
+// -------- plan
+async function loadPlan(){const p=await api('/api/plan');const b=p.base_stretch,h=p.history,i=b.ini;const row=(n,v)=>`<tr><td class="l">${n}</td><td>${v}</td></tr>`;
+ $('#plantxt').innerHTML=`<div class="card"><b>Proposed festival: Bengaluru (labelled PLAN, not history)</b><p class="note">Base case ${num(b.base)} · stretch ${num(b.stretch)} · observed CampusFest 2025 ${num(b.observed)} (goal was 2,200). Full workings: README + slides.</p>
+ <table><tr><th class="l">Initiative</th><th>Gross add'l attendees (base)</th></tr>${row('I1 Show-up engine',num(i.I1_showup))}${row('I2 Rebalance paid/creator → ambassadors+referrals (net of loss)',num(i.I2_rebalance))}${row('I5 Registration recovery',num(i.I5_recovery))}${row('Sum gross',num(b.base_gross))}${row('× overlap haircut 0.85 → net',num(b.base_net))}${row('Base = observed + net',num(b.base))}</table></div>
+ <div class="card" style="margin-top:10px"><b>Budget / show-up what-if</b> <span class="note">deterministic bottom-up; same function the analyst calls</span><div class="bar" style="border:0"><label>Total budget INR<input type="number" id="w_b" value="300000"></label><label>Show-up uplift (e.g. 0.05)<input type="number" step="0.01" id="w_s" value="0.05"></label><button class="p" id="w_go">Compute</button></div><div id="w_out"></div></div>
+ <div class="card" style="margin-top:10px"><b>Sensitivity</b><table>${Object.entries(p.sensitivity).map(([k,v])=>row(k,num(v))).join('')}</table></div>`;
+ $('#w_go').onclick=async()=>{const r=await api(`/api/scenario/budget?budget=${$('#w_b').value}&showup=${$('#w_s').value}`);$('#w_out').innerHTML=`<p><b>${num(r.attendees)}</b> unique external attendees (base-case model). New money funded: ${Object.entries(r.funded).filter(([k,v])=>v).map(([k,v])=>k+' '+inr(v)).join(', ')||'none'}. Reallocation ${inr(r.reallocation_inr)}.</p>`}}
+function renderDemo(){$('#demotxt').innerHTML=`<h3>Two-minute demo (all steps use real computed values)</h3><ol>
+<li><b>Spot the bottleneck.</b> Overview → set as-of <a class="lnk" onclick="go('2025-04-05')">2025-04-05</a>. Paid Social and Creator Partners show <span class="tag t-change">change</span> (cost per eligible registrant 1.73× and 2.46× the median) — a week <i>before</i> the event.</li>
+<li><b>Ask a follow-up.</b> AI analyst: “Which campaign is the bottleneck as of 5 April?” then “What about paid social?”</li>
+<li><b>Compare under a budget constraint.</b> “If the budget is cut by 20%, what happens to attendance?” (1,934 vs base 2,399).</li>
+<li><b>Propose an action.</b> “Create a task for that” → review owner &amp; deadline → <b>Confirm</b> (once). Press it twice: still one task.</li>
+<li><b>Refresh &amp; verify.</b> Reload the page → Management → Tasks shows it; change status to in-progress (attendance KPIs do not move).</li>
+<li><b>Change an input, ask again.</b> Management → add spend ₹40,000 to Paid Social dated 2025-04-05 → ask “Compare campaigns as of 5 April” again: Paid Social cost per eligible jumps.</li>
+<li><b>Honesty check.</b> “Why did paid social cause fewer attendees?” → the analyst says causality cannot be identified and names the holdout test needed. Also try “how many sponsors signed?”.</li></ol>
+<p class="note">Use “Data view → Historical baseline only” to compare against the untouched numbers. <button class="d" onclick="resetDemo()">Reset all demo edits</button></p>`}
+window.go=d=>{$('#asof').value=d;document.querySelector('[data-t=overview]').click();refresh()};
+window.resetDemo=async()=>{if(!confirm('Delete all demo spend, overrides, tasks and chat history?'))return;await post('/api/reset');STATE={};$('#chatlog').innerHTML='';refresh()};
+init();
+</script></body></html>

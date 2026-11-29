@@ -1,0 +1,54 @@
+metric,as_of,value,numerator,denominator,definition,source_sheets
+identified external people,2025-03-14,2329,,,distinct external person_id with first_seen_at <= end of day IST,People
+registered people,2025-03-14,1506,,,distinct external people with a registration record registered_at <= cutoff (records: 1506),Registrations
+eligible registrants,2025-03-14,1255,,,latest Registration History status at cutoff = confirmed,Registrations; Registration History
+verified external visitors,2025-03-14,0,,,distinct external person_id with admitted+verified check-in in event window,Check-ins; People
+registered show-up,2025-03-14,,0,1255,eligible registrants who are also verified visitors / eligible registrants,Registration History; Check-ins
+identified to registered,2025-03-14,0.6466,1506,2329,registered people among identified / identified,People; Registrations
+net marketing spend INR,2025-03-14,189575,,,sum of net posted marketing_spend_inr (credits included) with activity_date <= as-of,Daily Marketing
+active target plan,2025-03-14,Attendee launch plan,,,"visitor goal 1800, registration goal 2800, identified goal 3200, budget INR 240000; effective 2025-01-15T09:00:00",Targets
+identified external people,2025-04-05,3466,,,distinct external person_id with first_seen_at <= end of day IST,People
+registered people,2025-04-05,2581,,,distinct external people with a registration record registered_at <= cutoff (records: 2581),Registrations
+eligible registrants,2025-04-05,2192,,,latest Registration History status at cutoff = confirmed,Registrations; Registration History
+verified external visitors,2025-04-05,0,,,distinct external person_id with admitted+verified check-in in event window,Check-ins; People
+registered show-up,2025-04-05,,0,2192,eligible registrants who are also verified visitors / eligible registrants,Registration History; Check-ins
+identified to registered,2025-04-05,0.7447,2581,3466,registered people among identified / identified,People; Registrations
+net marketing spend INR,2025-04-05,252900,,,sum of net posted marketing_spend_inr (credits included) with activity_date <= as-of,Daily Marketing
+active target plan,2025-04-05,Attendee revised plan,,,"visitor goal 2200, registration goal 3200, identified goal 3600, budget INR 300000; effective 2025-03-15T09:00:00",Targets
+identified external people,2025-04-20,3625,,,distinct external person_id with first_seen_at <= end of day IST,People
+registered people,2025-04-20,2800,,,distinct external people with a registration record registered_at <= cutoff (records: 2800),Registrations
+eligible registrants,2025-04-20,2500,,,latest Registration History status at cutoff = confirmed,Registrations; Registration History
+verified external visitors,2025-04-20,2050,,,distinct external person_id with admitted+verified check-in in event window,Check-ins; People
+registered show-up,2025-04-20,0.77,1925,2500,eligible registrants who are also verified visitors / eligible registrants,Registration History; Check-ins
+identified to registered,2025-04-20,0.7724,2800,3625,registered people among identified / identified,People; Registrations
+net marketing spend INR,2025-04-20,274000,,,sum of net posted marketing_spend_inr (credits included) with activity_date <= as-of,Daily Marketing
+active target plan,2025-04-20,Attendee revised plan,,,"visitor goal 2200, registration goal 3200, identified goal 3600, budget INR 300000; effective 2025-03-15T09:00:00",Targets
+cost per attendee INR,2025-04-20,133.66,274000,2050,net spend / verified external visitors (walk-ins included),Daily Marketing; Check-ins
+identifiable walk-ins,2025-04-20,125,,,verified external visitors with no registration record (People.first_touch_source=walk_in),People; Check-ins
+"platform impressions (summed, anonymous, not people)",2025-04-20,1029015,,,sum of daily campaign_daily values,Daily Marketing
+"platform clicks (summed, anonymous, not people)",2025-04-20,32070,,,sum of daily campaign_daily values,Daily Marketing
+"platform reported_reach (summed, anonymous, not people)",2025-04-20,666297,,,sum of daily campaign_daily values,Daily Marketing
+"platform landing_page_sessions (summed, anonymous, not people)",2025-04-20,24645,,,sum of daily campaign_daily values,Daily Marketing
+"platform registration_starts (summed, anonymous, not people)",2025-04-20,5548,,,sum of daily campaign_daily values,Daily Marketing
+campaign C01 Campus Ambassadors,2025-04-20,390,42000,390,"visitors by registration-source attribution; identified 600, registered 520, eligible 480, spend INR 42000, cost/attendee 107.7",People; Registrations; Check-ins; Daily Marketing
+campaign C02 Paid Social,2025-04-20,340,93000,340,"visitors by registration-source attribution; identified 960, registered 680, eligible 580, spend INR 93000, cost/attendee 273.5",People; Registrations; Check-ins; Daily Marketing
+campaign C03 Creator Partners,2025-04-20,175,59000,175,"visitors by registration-source attribution; identified 490, registered 350, eligible 290, spend INR 59000, cost/attendee 337.1",People; Registrations; Check-ins; Daily Marketing
+campaign C04 College Partnerships,2025-04-20,385,31000,385,"visitors by registration-source attribution; identified 500, registered 450, eligible 420, spend INR 31000, cost/attendee 80.5",People; Registrations; Check-ins; Daily Marketing
+campaign C05 Student Referrals,2025-04-20,275,19000,275,"visitors by registration-source attribution; identified 410, registered 350, eligible 320, spend INR 19000, cost/attendee 69.1",People; Registrations; Check-ins; Daily Marketing
+campaign C06 Organic Search,2025-04-20,195,14000,195,"visitors by registration-source attribution; identified 290, registered 250, eligible 225, spend INR 14000, cost/attendee 71.8",People; Registrations; Check-ins; Daily Marketing
+campaign C07 Community Groups,2025-04-20,165,16000,165,"visitors by registration-source attribution; identified 250, registered 200, eligible 185, spend INR 16000, cost/attendee 97.0",People; Registrations; Check-ins; Daily Marketing
+campaign none No campaign (walk-ins),2025-04-20,125,0,125,"visitors by registration-source attribution; identified 125, registered 0, eligible 0, spend INR 0, cost/attendee 0.0",People; Registrations; Check-ins; Daily Marketing
+excluded check-ins: internal_staff_test,2025-04-20,40,,,records not counted as external verified attendance,Check-ins
+excluded check-ins: denied,2025-04-20,50,,,records not counted as external verified attendance,Check-ins
+excluded check-ins: pending_or_unverified,2025-04-20,30,,,records not counted as external verified attendance,Check-ins
+excluded check-ins: outside_event_window,2025-04-20,0,,,records not counted as external verified attendance,Check-ins
+excluded check-ins: after_as_of,2025-04-20,0,,,records not counted as external verified attendance,Check-ins
+import: event,,1,1,,raw 1 -> loaded 1; exact retries removed 0; conflicts flagged 0,Event
+import: targets,,2,2,,raw 2 -> loaded 2; exact retries removed 0; conflicts flagged 0,Targets
+import: campaigns,,7,7,,raw 7 -> loaded 7; exact retries removed 0; conflicts flagged 0,Campaigns
+import: daily,,481,483,,raw 483 -> loaded 481; exact retries removed 2; conflicts flagged 0,Daily Marketing
+import: people,,3685,3685,,raw 3685 -> loaded 3685; exact retries removed 0; conflicts flagged 0,People
+import: interactions,,11650,11650,,raw 11650 -> loaded 11650; exact retries removed 0; conflicts flagged 0,Interest and Engagement
+import: registrations,,2840,2840,,raw 2840 -> loaded 2840; exact retries removed 0; conflicts flagged 0,Registrations
+import: history,,5907,5911,,raw 5911 -> loaded 5907; exact retries removed 4; conflicts flagged 0,Registration History
+import: checkins,,3370,3390,,raw 3390 -> loaded 3370; exact retries removed 20; conflicts flagged 0,Check-ins

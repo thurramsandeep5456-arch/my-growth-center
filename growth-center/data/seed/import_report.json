@@ -1,0 +1,77 @@
+{
+  "source": "Attendee_Dataset.xlsx",
+  "tables": {
+    "event": {
+      "sheet": "Event",
+      "raw_rows": 1,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 0,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 1
+    },
+    "targets": {
+      "sheet": "Targets",
+      "raw_rows": 2,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 0,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 2
+    },
+    "campaigns": {
+      "sheet": "Campaigns",
+      "raw_rows": 7,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 0,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 7
+    },
+    "daily": {
+      "sheet": "Daily Marketing",
+      "raw_rows": 483,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 2,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 481
+    },
+    "people": {
+      "sheet": "People",
+      "raw_rows": 3685,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 0,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 3685
+    },
+    "interactions": {
+      "sheet": "Interest and Engagement",
+      "raw_rows": 11650,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 0,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 11650
+    },
+    "registrations": {
+      "sheet": "Registrations",
+      "raw_rows": 2840,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 0,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 2840
+    },
+    "history": {
+      "sheet": "Registration History",
+      "raw_rows": 5911,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 4,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 5907
+    },
+    "checkins": {
+      "sheet": "Check-ins",
+      "raw_rows": 3390,
+      "empty_rows_skipped": 0,
+      "exact_retry_duplicates_removed": 20,
+      "conflicting_ids_flagged": [],
+      "rows_loaded": 3370
+    }
+  }
+}
