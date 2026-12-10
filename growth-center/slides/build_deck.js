@@ -1,6 +1,6 @@
-// Builds RISA_Growth_APM_Divyanth_Penki.pptx. All figures come from app/plan.py + app/metrics.py (see README "Slide figure reconciliation").
+// Builds RISA_Growth_APM_Thurram_Sandeep.pptx. All figures come from app/plan.py + app/metrics.py (see README "Slide figure reconciliation").
 const pptxgen = require("pptxgenjs");
-const p = new pptxgen(); p.layout = "LAYOUT_WIDE"; p.author = "Divyanth Penki"; p.title = "Growth strategy - CampusFest attendee growth";
+const p = new pptxgen(); p.layout = "LAYOUT_WIDE"; p.author = "Thurram Sandeep"; p.title = "Growth strategy - CampusFest attendee growth";
 const NAVY="14213D", ACC="1F5EFF", GRN="0F8A4F", RED="C8372D", AMB="B7791F", MUT="5B6577", LN="D9DEE8", BG="F4F6FA";
 const F="Calibri";
 function head(s, title, sub){
@@ -17,7 +17,7 @@ const bd={type:"solid",pt:0.5,color:LN};
 
 // ---------------- SLIDE 1
 let s=p.addSlide(); head(s,"Aim for 2,399 verified attendees (base), 2,738 (stretch) in Bengaluru on ₹3.0L vs 2,050 at CampusFest",
- "Divyanth Penki · IIT (BHU) Varanasi · Challenge A  |  Bengaluru = PLAN, CampusFest 2025 (fictional) = HISTORY  |  [H] historical [S] sourced [A] assumption [P] projection");
+ "Thurram Sandeep · IIT (BHU) Varanasi · Challenge A  |  Bengaluru = PLAN, CampusFest 2025 (fictional) = HISTORY  |  [H] historical [S] sourced [A] assumption [P] projection");
 // left: observed funnel
 box(s,0.35,1.12,4.15,3.55,"[H] Observed funnel, CampusFest 2025 (as of 20 Apr)");
 s.addTable([
@@ -115,4 +115,8 @@ s.addText([
  {text:"Honest limits: ",options:{bold:true}},{text:"thresholds were set from one historical event and should be re-based after the T−35 gate."}
 ],{x:6.8,y:5.1,w:6.05,h:1.9,fontFace:F,fontSize:9.5,color:"1B2438",margin:0,valign:"top",isTextBox:true,paraSpaceAfter:3});
 foot(s,"Thresholds live in app/decisions.py (RULES) and are shown by the dashboard badges. ₹118 = 1.6 × ₹74 (College Partnerships' historical cost per eligible registrant); ₹150 ≈ 2×.");
-p.writeFile({fileName:"/home/claude/gc/slides/RISA_Growth_APM_Divyanth_Penki.pptx"}).then(()=>console.log("ok"));
+const path = require("path");
+
+p.writeFile({
+  fileName: path.join(__dirname, "RISA_Growth_APM_Thurram_Sandeep.pptx")
+}).then(() => console.log("PowerPoint generated successfully!"));

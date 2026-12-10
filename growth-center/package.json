@@ -1,0 +1,20 @@
+{
+  "name": "growth-center",
+  "version": "1.0.0",
+  "description": "Author: Divyanth Penki, IIT (BHU) Varanasi. Primary outcome: **unique external people who actually attend** (verified).\r Historical event: CampusFest 2025 (fictional, 12–13 Apr 2025). Proposed festival: **Bengaluru** (labelled PLAN everywhere).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
